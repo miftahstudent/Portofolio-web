@@ -707,6 +707,223 @@
   }
 }
 
+
+/* ===== Final responsive polish ===== */
+
+/* Hindari horizontal overflow pada perangkat kecil */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Tombol tema + menu selalu rapi di pojok kanan atas */
+.top-controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.theme-toggle,
+.nav-toggle {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 9px;
+}
+
+.theme-toggle {
+  font-size: 1.05rem;
+}
+
+.nav-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-toggle span {
+  width: 17px;
+  height: 1.5px;
+}
+
+/* Area utama tidak tertutup tombol di atas */
+main {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Terminal menggunakan selector yang benar */
+.terminal {
+  position: relative;
+  width: min(100%, 520px);
+  max-width: 520px;
+  height: clamp(148px, 19vw, 168px);
+  min-height: 148px;
+  margin-top: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.terminal .bar {
+  height: 32px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+.terminal .body {
+  height: calc(100% - 32px);
+  min-height: 0;
+  padding: clamp(13px, 2.5vw, 18px) clamp(13px, 3vw, 18px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-size: clamp(.68rem, 1.2vw, .86rem);
+  line-height: 1.55;
+}
+
+.terminal .type-line {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Desktop */
+@media (min-width: 821px) {
+  main {
+    width: min(860px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  .top-controls {
+    top: 18px;
+    right: 18px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 820px) {
+  main {
+    width: 100%;
+    padding: 78px 28px 60px;
+  }
+
+  .terminal {
+    width: min(100%, 560px);
+    height: 154px;
+    min-height: 154px;
+  }
+
+  .terminal .body {
+    font-size: .76rem;
+  }
+}
+
+/* HP */
+@media (max-width: 600px) {
+  .top-controls {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+
+  .theme-toggle,
+  .nav-toggle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  main {
+    width: 100%;
+    padding: 76px 18px 52px;
+  }
+
+  section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero {
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 56px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    padding-right: 0;
+    font-size: clamp(2rem, 9.5vw, 2.55rem);
+    line-height: 1.12;
+    overflow-wrap: normal;
+  }
+
+  .hero p.lede {
+    max-width: 100%;
+    font-size: .94rem;
+    line-height: 1.65;
+  }
+
+  .terminal {
+    width: 100%;
+    max-width: none;
+    height: 146px;
+    min-height: 146px;
+    border-radius: 7px;
+  }
+
+  .terminal .bar {
+    height: 31px;
+    padding: 9px 11px;
+  }
+
+  .terminal .body {
+    height: calc(100% - 31px);
+    padding: 12px 13px 14px;
+    font-size: .69rem;
+    line-height: 1.55;
+    overflow: hidden;
+  }
+
+  .terminal .type-line {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Drawer mobile: tidak menabrak tombol atas */
+  nav.rail {
+    padding-top: 78px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* HP sangat kecil */
+@media (max-width: 380px) {
+  main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .terminal {
+    height: 150px;
+    min-height: 150px;
+  }
+
+  .terminal .body {
+    padding-left: 11px;
+    padding-right: 11px;
+    font-size: .66rem;
+  }
+}
+
 </style>
 
 <script>
@@ -1018,8 +1235,6 @@ window.TYPING_CONFIG = {
     { prompt: '', text: null, out: 'miftah — CS student, Tangerang' },
     { prompt: '$ ', text: 'ls interests/', out: null, spaced: true },
     { prompt: '', text: null, out: 'web-dev/  machine-learning/  data-analysis/' },
-    { prompt: '$ ', text: 'status', out: null, spaced: true },
-    { prompt: '', text: null, out: 'mencari peluang kolaborasi & magang' }
   ];
 
   let terminalStarted = false;
@@ -1051,7 +1266,7 @@ window.TYPING_CONFIG = {
             cur.className = 'cursor';
             last.appendChild(cur);
           }
-          terminalTimer = setTimeout(runLoop, 2200);
+          terminalTimer = setTimeout(runLoop, 3000);
           return;
         }
 
