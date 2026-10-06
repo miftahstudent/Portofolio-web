@@ -222,6 +222,8 @@
   .project:last-child { margin-bottom: 0; }
   .project .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--accent2); margin-bottom: 8px; }
   .project h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; margin: 0 0 10px; }
+  .project h3 a { color: inherit; text-decoration: none; }
+  .project h3 a:hover { color: var(--accent); text-decoration: none; }
   .project p { color: var(--ink-soft); margin: 0 0 14px; max-width: 560px; }
   .project .stack { display: flex; flex-wrap: wrap; gap: 8px; }
   .project .stack span {
@@ -636,7 +638,87 @@
   @media (prefers-reduced-motion: reduce) {
     .nav-toggle, nav.rail, .nav-overlay, .terminal { transition: none !important; }
   }
+
+/* Smooth typing loop */
+.terminal-body #terminalText {
+  display: inline-block;
+  min-width: 1ch;
+  transition: opacity 0.15s ease;
+}
+
+
+/* Responsive terminal */
+.terminal {
+  width: 100%;
+  max-width: 100%;
+  height: clamp(125px, 18vw, 165px);
+  min-height: 125px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.terminal-body {
+  height: calc(clamp(125px, 18vw, 165px) - 42px);
+  min-height: 83px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: clamp(14px, 3vw, 22px);
+}
+
+.terminal-body .terminal-line,
+.terminal-body #terminalText {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: clamp(11px, 1.35vw, 14px);
+  line-height: 1.6;
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .terminal {
+    height: 135px;
+    min-height: 135px;
+    border-radius: 8px;
+  }
+
+  .terminal-body {
+    height: 93px;
+    min-height: 93px;
+    padding: 12px 14px;
+  }
+
+  .terminal-body .terminal-line,
+  .terminal-body #terminalText {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .terminal {
+    height: 145px;
+  }
+
+  .terminal-body {
+    height: 103px;
+  }
+}
+
 </style>
+
+<script>
+/* Konfigurasi smooth typing loop */
+window.TYPING_CONFIG = {
+  typeSpeed: 65,
+  deleteSpeed: 45,
+  pauseAfterTyping: 3000,
+  pauseAfterDeleting: 500
+};
+</script>
+
 </head>
 <body>
 <div class="top-controls">
@@ -719,17 +801,24 @@
 
       <div class="project reveal">
         <div class="meta">2025 · Web Development</div>
-        <h3>FreshShoes — Platform Layanan Cuci Sepatu</h3>
+        <h3><a href="https://github.com/miftahstudent/Project-Web-Cuci-Sepatu" target="_blank" rel="noopener noreferrer">FreshShoes — Platform Layanan Cuci Sepatu ↗</a></h3>
         <p>Website untuk layanan cuci sepatu berbasis web, mencakup autentikasi pengguna, dashboard, dan pengelolaan pesanan dari sisi pelanggan maupun admin.</p>
         <div class="stack"><span>PHP</span><span>MySQL</span><span>HTML/CSS</span></div>
       </div>
 
       <div class="project reveal">
         <div class="meta">2024 · Machine Learning</div>
-        <h3>Analisis Film Indonesia — Clustering &amp; Klasifikasi</h3>
+        <h3><a href="https://github.com/miftahstudent/Clustering-Classification-of-Indonesian-Movies" target="_blank" rel="noopener noreferrer">Analisis Film Indonesia — Clustering &amp; Klasifikasi ↗</a></h3>
         <p>Membangun model clustering dan klasifikasi untuk menganalisis data film Indonesia, membandingkan performa Random Forest, KNN, dan Decision Tree.</p>
         <div class="stack"><span>Python</span><span>Scikit-learn</span><span>Pandas</span></div>
         <div class="result">F1-Score tertinggi: 0.97</div>
+      </div>
+
+      <div class="project reveal">
+        <div class="meta">2024 · Data Analysis &amp; Machine Learning</div>
+        <h3><a href="https://github.com/miftahstudent/Sentimen-Analis-Aplikasi-dari-Playstore" target="_blank" rel="noopener noreferrer">Sentimen Analisis Data Ulasan Aplikasi dari Play Store ↗</a></h3>
+        <p>Menganalisis sentimen data ulasan aplikasi dari Play Store untuk memahami kecenderungan opini pengguna berdasarkan teks ulasan.</p>
+        <div class="stack"><span>Python</span><span>Data Analysis</span><span>NLP</span></div>
       </div>
 
       <div class="project reveal">
@@ -770,28 +859,56 @@
             <div>Networking Basics</div>
             <div class="issuer">Cisco</div>
           </div>
-          <a href="https://www.credly.com/badges/96df4ebb-6ab8-4d5e-b798-6fd4dd6045a1/linked_in_profile">lihat →</a>
+          <a href="https://www.credly.com/badges/96df4ebb-6ab8-4d5e-b798-6fd4dd6045a1/linked_in_profile" target="_blank" rel="noopener noreferrer">>lihat →</a>
         </li>
         <li class="reveal">
           <div>
             <div>Belajar Machine Learning untuk Pemula</div>
             <div class="issuer">Dicoding Indonesia</div>
           </div>
-          <a href="https://www.dicoding.com/certificates/1OP849GOVZQK">lihat →</a>
+          <a href="https://www.dicoding.com/certificates/1OP849GOVZQK" target="_blank" rel="noopener noreferrer">>lihat →</a>
         </li>
         <li class="reveal">
           <div>
             <div>Belajar Fundamental Deep Learning</div>
             <div class="issuer">Dicoding Indonesia</div>
           </div>
-          <a href="https://www.dicoding.com/certificates/98XWEYQ2WXM3">lihat →</a>
+          <a href="https://www.dicoding.com/certificates/98XWEYQ2WXM3" target="_blank" rel="noopener noreferrer">>lihat →</a>
         </li>
         <li class="reveal">
           <div>
             <div>Belajar Dasar AI</div>
             <div class="issuer">Dicoding Indonesia</div>
           </div>
-          <a href="https://www.dicoding.com/certificates/98XW5D2O9PM3">lihat →</a>
+          <a href="https://www.dicoding.com/certificates/98XW5D2O9PM3" target="_blank" rel="noopener noreferrer">>lihat →</a>
+        </li>
+        <li class="reveal">
+          <div>
+            <div>Memulai Pemrograman Dengan C</div>
+            <div class="issuer">Dicoding Indonesia</div>
+          </div>
+          <a href="https://www.dicoding.com/certificates/GRX5JOWRYX0M" target="_blank" rel="noopener noreferrer">lihat →</a>
+        </li>
+        <li class="reveal">
+          <div>
+            <div>Memulai Pemrograman dengan Python</div>
+            <div class="issuer">Dicoding Indonesia</div>
+          </div>
+          <a href="https://www.dicoding.com/certificates/GRX5479VRP0M" target="_blank" rel="noopener noreferrer">lihat →</a>
+        </li>
+        <li class="reveal">
+          <div>
+            <div>Belajar Dasar Visualisasi Data</div>
+            <div class="issuer">Dicoding Indonesia</div>
+          </div>
+          <a href="https://www.dicoding.com/certificates/JLX14V0VGX72" target="_blank" rel="noopener noreferrer">lihat →</a>
+        </li>
+        <li class="reveal">
+          <div>
+            <div>Belajar Dasar Manajemen Proyek</div>
+            <div class="issuer">Dicoding Indonesia</div>
+          </div>
+          <a href="https://www.dicoding.com/certificates/L4PQ2G4QOZO1" target="_blank" rel="noopener noreferrer">lihat →</a>
         </li>
       </ul>
     </section>
